@@ -7,7 +7,7 @@
   const SESSION_KEY = 'orb1tal-admin-password';   // kept for this browser tab only
   const options = [
     {value:'up',label:'🟢 Up'},
-    {value:'unstable',label:'🟡 Unstable'},
+    {value:'unstable',label:'🟡 Under Development'},
     {value:'very-unstable',label:'🟠 Blocked'},
     {value:'down',label:'🔴 Down'}
   ];

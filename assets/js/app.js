@@ -22,20 +22,25 @@
       .map(x=>x.g);
   }
   // Label comes from the status name, so older saved labels can't go out of date.
-  const STATUS_TEXT = {up:'Up', unstable:'Unstable', 'very-unstable':'Blocked', down:'Down'};
+  const STATUS_TEXT = {up:'Up', unstable:'Under Development', 'very-unstable':'Blocked', down:'Down'};
   function statusText(current){
     return STATUS_TEXT[current.status] || current.statusLabel;
   }
+  // Games marked Down can't be played; their card shows but doesn't launch.
+  function isLocked(g){
+    return getStatus(g).status === 'down';
+  }
   function card(g){
     const current = getStatus(g);
-    return `<article class="game-card theme-${g.accent}">
-      <button class="card-launch" data-play="${g.id}" aria-label="Play ${escapeHTML(g.title)}">
-        <div class="card-info">
-          <div class="game-card-topline"><span class="game-status status-${current.status}" aria-label="Status: ${escapeHTML(statusText(current))}"><i aria-hidden="true"></i>${escapeHTML(statusText(current))}</span></div>
+    const locked = isLocked(g);
+    const label = statusText(current);
+    const info = `<div class="card-info">
+          <div class="game-card-topline"><span class="game-status status-${current.status}" aria-label="Status: ${escapeHTML(label)}"><i aria-hidden="true"></i>${escapeHTML(label)}</span></div>
           <h3>${escapeHTML(g.title)}</h3><p>${escapeHTML(g.description)}</p>
-          <div class="card-bottom"><span class="launch-label">PLAY NOW <b>↗</b></span></div>
-        </div>
-      </button></article>`;
+          <div class="card-bottom"><span class="launch-label">${locked ? 'UNAVAILABLE' : 'PLAY NOW <b>↗</b>'}</span></div>
+        </div>`;
+    if (locked) return `<article class="game-card theme-${g.accent} is-locked" aria-disabled="true">${info}</article>`;
+    return `<article class="game-card theme-${g.accent}"><button class="card-launch" data-play="${g.id}" aria-label="Play ${escapeHTML(g.title)}">${info}</button></article>`;
   }
   function render(){
     $('#gameGrid').innerHTML=orderedGames().map(card).join('') + '<article class="coming-soon-card" aria-label="More games coming soon"><div class="coming-soon-mark">＋</div><div class="coming-soon-label">Coming soon</div></article>';
@@ -60,8 +65,10 @@
     }
   }
   function launch(id){
-    const g=games.find(x=>x.id===id);if(!g)return;
-    frame.src=`games/${g.id}/index.html`;
+    const g=games.find(x=>x.id===id);if(!g||isLocked(g))return;
+    // Sites that refuse to be framed open in a new tab instead of the player.
+    if(g.url){window.open(g.url,'_blank','noopener');return;}
+    frame.src=g.url||`games/${g.id}/index.html`;
     homeView.hidden=true;playerView.hidden=false;document.body.classList.add('playing');
     window.scrollTo(0,0);history.pushState({game:id},'',`#play/${id}`);
   }
