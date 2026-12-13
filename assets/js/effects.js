@@ -35,11 +35,13 @@
   }
 
   // Pause: stars stop moving and keep their current trails; other effects keep running.
-  let paused = false;
+  const adminPage = !!(document.body && document.body.dataset.page === 'admin');
+  let paused = adminPage;   // admin page: stars always stay in place
   let frameCount = 0;
-  try { paused = localStorage.getItem('orb1tal-paused') === '1'; } catch {}
+  try { if (!adminPage) paused = localStorage.getItem('orb1tal-paused') === '1'; } catch {}
   window.ORB1TAL_isPaused = () => paused;
   window.ORB1TAL_setPaused = value => {
+    if (adminPage) return;
     paused = !!value;
     try { localStorage.setItem('orb1tal-paused', paused ? '1' : '0'); } catch {}
   };
@@ -125,6 +127,17 @@
     return dt;
   }
 
+  // Admin page: fill each star's trail with the arc it has already travelled, so it shows at once.
+  function seedStar(star) {
+    const cx = w / 2, cy = h / 2;
+    for (let k = TRAIL_NORMAL - 1; k >= 0; k--) {
+      const th = star.theta - k * SPIN_NORMAL;
+      pushPoint(star, cx + star.radius * Math.cos(th), cy + star.radius * Math.sin(th));
+    }
+    star.len = TRAIL_NORMAL;
+    star.seeded = true;
+  }
+
   function draw(now = 0) {
     const dt = frameScale(now);
     frameCount++;
@@ -145,11 +158,12 @@
       star.theta += spin;
       const x = cx + star.radius * Math.cos(star.theta);
       const y = cy + star.radius * Math.sin(star.theta);
+      if (adminPage && !star.seeded) seedStar(star);
       if (!paused) pushPoint(star, x, y);
 
       // Ease the trail length toward the target one step per frame,
       // so it grows during a press and shrinks back smoothly afterwards.
-      if (paused) {
+      if (paused && !adminPage) {
         // Trails retract smoothly into their stars while paused.
         star.len = Math.max(0, star.len - Math.max(1, Math.ceil(star.len * .06)));
       } else if (star.len < target) star.len++;

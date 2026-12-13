@@ -21,12 +21,11 @@
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/config.js"></script>
   <script defer src="assets/js/games.js"></script>
-  <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/admin.js"></script>
   <script defer src="assets/js/effects.js"></script>
   <script defer src="assets/js/nav.js"></script>
 </head>
-<body>
+<body data-page="admin">
   <div id="bgFade" aria-hidden="true"></div>
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div id="cursorGlow" aria-hidden="true"></div>
@@ -43,16 +42,11 @@
       <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings" aria-hidden="true">
         <h3>Themes</h3>
         <div class="theme-options" id="themeOptions"></div>
-        <h3>Motion</h3>
-        <button type="button" class="settings-action" id="pauseAnimations">Pause Animations</button>
       </div>
     </div>
   </nav>
 
   <main id="homeView" class="simple-home">
-    <header class="simple-heading">
-      <p>Unblocked games</p>
-    </header>
     <section class="admin-wrap" aria-label="Admin settings">
       <section class="admin-panel" id="loginPanel">
         <h2>Admin settings</h2>
@@ -71,17 +65,8 @@
         <button class="admin-action" id="logoutButton" type="button">Log out</button>
       </section>
     </section>
-    <section class="simple-library" aria-label="Games">
-      <div class="game-grid" id="gameGrid"></div>
-      <div class="empty-state" id="emptyState" hidden><h3>No games found</h3></div>
-    </section>
-    <div class="back-top-wrap"><button class="back-to-top" type="button" id="backToTop">↑ Back to top</button></div>
   </main>
 
-  <section id="playerView" class="player-view" hidden>
-    <button class="back-button" id="backButton" aria-label="Back to ORB1TAL"><span>←</span> Back</button>
-    <div class="game-stage"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; pointer-lock; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
-  </section>
 
   <script src="assets/js/boot.js"></script>
 </body>

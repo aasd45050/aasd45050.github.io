@@ -60,14 +60,16 @@
 
   // Pause animations (stars stay in place, other effects keep running)
   const pauseBtn = document.getElementById('pauseAnimations');
-  function renderPause() {
-    pauseBtn.textContent = window.ORB1TAL_isPaused && window.ORB1TAL_isPaused() ? 'Resume Animations' : 'Pause Animations';
-  }
-  pauseBtn.addEventListener('click', () => {
-    window.ORB1TAL_setPaused(!window.ORB1TAL_isPaused());
+  if (pauseBtn) {
+    const renderPause = () => {
+      pauseBtn.textContent = window.ORB1TAL_isPaused && window.ORB1TAL_isPaused() ? 'Resume Animations' : 'Pause Animations';
+    };
+    pauseBtn.addEventListener('click', () => {
+      window.ORB1TAL_setPaused(!window.ORB1TAL_isPaused());
+      renderPause();
+    });
     renderPause();
-  });
-  renderPause();
+  }
 
   // Back to top
   document.getElementById('backToTop').addEventListener('click', () => {
