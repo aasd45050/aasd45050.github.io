@@ -67,7 +67,7 @@
   function launch(id){
     const g=games.find(x=>x.id===id);if(!g||isLocked(g))return;
     // Sites that refuse to be framed open in a new tab instead of the player.
-    if(g.url){window.open(g.url,'_blank','noopener');return;}
+    if(g.url && !g.embed){window.open(g.url,'_blank','noopener');return;}
     frame.src=g.url||`games/${g.id}/index.html`;
     homeView.hidden=true;playerView.hidden=false;document.body.classList.add('playing');
     window.scrollTo(0,0);history.pushState({game:id},'',`#play/${id}`);

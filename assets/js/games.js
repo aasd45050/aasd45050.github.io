@@ -8,5 +8,5 @@ window.ORBITAL_GAMES = [
   {id:'snake',title:'Slither.io',category:'Arcade',description:'Grow your snake by eating orbs and outlast the other snakes on the map.',tag:'ARCADE IO',accent:'green',symbol:'〰',status:'very-unstable',statusLabel:'Blocked'},
   {id:'angry-birds',title:'Angry Birds',category:'Action',description:'Take aim and send the birds flying in this physics-based classic.',tag:'PHYSICS ACTION',accent:'coral',symbol:'◉',status:'up',statusLabel:'Up'},
   {id:'claude-of-duty',title:'Claude of Duty',category:'Action',description:'A first-person shooter with bots and a free-for-all match. Original by Luckey Faraday.',tag:'FPS SHOOTER',accent:'green',symbol:'✚',status:'up',statusLabel:'Up'},
-  {id:'openkrillion',title:'OpenKrillion',category:'Trivia',description:'A daily trivia game: seven prompts, and the rare answers sink. An independent open-source take on Krillion.',tag:'DAILY TRIVIA',accent:'gold',symbol:'◎',status:'up',statusLabel:'Up',url:'https://openkrillion.com'}
+  {id:'openkrillion',title:'QUIRK',category:'Trivia',description:'A daily trivia game: seven prompts, and the rare answers sink.',tag:'DAILY TRIVIA',accent:'gold',symbol:'◎',status:'up',statusLabel:'Up',url:'https://quir.k.vu/',embed:true}
 ];
