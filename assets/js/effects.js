@@ -14,10 +14,18 @@
 
   // Colours follow the chosen theme (read from CSS variables, so they animate with it).
   let palette = { accent: { hex: '#54d68a', rgb: '84,214,138' }, star: { hex: '#f2f7f3', rgb: '242,247,243' } };
-  function toPalette(hex) {
-    const h = hex.replace('#', '');
-    const n = parseInt(h, 16);
-    return { hex: '#' + h, rgb: `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}` };
+  // Browsers return registered colours as "rgb(r, g, b)", so accept that as well as hex.
+  function toPalette(value) {
+    let r, g, b;
+    if (value.startsWith('rgb')) {
+      [r, g, b] = (value.match(/\d+(\.\d+)?/g) || [0, 0, 0]).slice(0, 3).map(Number);
+    } else {
+      const h = value.replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+      r = (n >> 16) & 255; g = (n >> 8) & 255; b = n & 255;
+    }
+    const hex = '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+    return { hex, rgb: `${r},${g},${b}` };
   }
   function readPalette() {
     const cs = getComputedStyle(document.documentElement);
@@ -36,7 +44,7 @@
       x: rand(0, w), y: rand(0, h),
       r: rand(.6, 1.9),
       a: rand(.55, 1),
-      color: Math.random() < .2 ? 'accent' : 'star'
+      color: 'star'
     }));
   }
 
@@ -46,7 +54,7 @@
       x0: rand(w * .1, w * .9),
       y0: rand(h * .1, h * .9),
       arm: Math.max(w, h) * rand(.16, .3),
-      band: rand(18, 34),
+      band: rand(7, 11),
       start: now
     };
   }
@@ -66,6 +74,38 @@
     return envelope * Math.max(.35, falloff);
   }
 
+  // Draws the glowing cross: a horizontal and a vertical beam, bright at the centre and fading out.
+  function drawPlus(env) {
+    const f = flash, c = palette.star.rgb;
+    const beam = (x1, y1, x2, y2) => {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, `rgba(${c},0)`);
+      g.addColorStop(.5, `rgba(${c},1)`);
+      g.addColorStop(1, `rgba(${c},0)`);
+      return g;
+    };
+    ctx.lineCap = 'round';
+    const lines = [
+      [f.x0 - f.arm, f.y0, f.x0 + f.arm, f.y0],
+      [f.x0, f.y0 - f.arm, f.x0, f.y0 + f.arm]
+    ];
+    // Soft outer glow, then a thin bright core.
+    ctx.strokeStyle = null;
+    for (const [x1, y1, x2, y2] of lines) {
+      ctx.strokeStyle = beam(x1, y1, x2, y2);
+      ctx.lineWidth = 7;
+      ctx.globalAlpha = .16 * env;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    for (const [x1, y1, x2, y2] of lines) {
+      ctx.strokeStyle = beam(x1, y1, x2, y2);
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = .9 * env;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function draw(now = 0) {
     frameCount++;
     if (frameCount % 3 === 0) readPalette();
@@ -79,15 +119,20 @@
       if (flash && now - flash.start > FLASH_MS) flash = null;
     }
 
+    if (flash && !reduced) {
+      const p = (now - flash.start) / FLASH_MS;
+      if (p >= 0 && p <= 1) drawPlus(Math.sin(Math.PI * p));
+    }
+
     for (const star of stars) {
       const lit = reduced ? 0 : litAmount(star, now);
       const colour = palette[star.color];
       if (lit > 0) {
         // Soft glow around a lit star.
-        ctx.globalAlpha = .35 * lit;
+        ctx.globalAlpha = .22 * lit;
         ctx.fillStyle = `rgba(${colour.rgb},1)`;
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.r * (3 + 6 * lit), 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, star.r * (2 + 2.5 * lit), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = star.a * (.6 + .4 * lit);
