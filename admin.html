@@ -14,12 +14,36 @@
   <script src="assets/js/config.js"></script>
   <script defer src="assets/js/games.js"></script>
   <script defer src="assets/js/admin.js"></script>
+  <script defer src="assets/js/effects.js"></script>
+  <script defer src="assets/js/nav.js"></script>
 </head>
 <body>
+  <div id="bgFade" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-nav-pill">
+      <a class="site-brand" href="index.html"><img src="assets/favicon.svg" alt=""><span>ORB1TAL</span></a>
+      <div class="site-nav-items">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-item" href="index.html">home</a>
+        <a class="nav-item is-active" href="admin.html">admin</a>
+        <button class="nav-item" type="button" id="settingsButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel">settings</button>
+      </div>
+      <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings" aria-hidden="true">
+        <h3>Themes</h3>
+        <div class="theme-options" id="themeOptions"></div>
+        <h3>Motion</h3>
+        <button type="button" class="settings-action" id="pauseAnimations">Pause Animations</button>
+      </div>
+    </div>
+  </nav>
+
   <main class="admin-page">
     <header class="admin-header">
       <h1>ORB1TAL Admin</h1>
-      <a href="./">← Back to games</a>
+      <a href="index.html">← Back to games</a>
     </header>
     <section class="admin-panel" id="loginPanel">
       <h2>Admin login</h2>
@@ -31,7 +55,7 @@
       <p class="admin-error" id="loginError" role="alert"></p>
     </section>
     <section id="dashboard" hidden>
-      <p>Change a game's status below. Changes are saved in this browser and appear on the homepage on this same browser/device.</p>
+      <p>Change a game's status or drag the grip to reorder. Changes are saved on the server and visitors see them within about 30 seconds.</p>
       <div class="admin-list" id="adminGameList"></div>
       <p class="admin-save-note" id="saveNote" aria-live="polite"></p>
       <button class="admin-action" id="logoutButton" type="button">Log out</button>

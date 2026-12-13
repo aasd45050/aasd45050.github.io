@@ -36,6 +36,7 @@
 
   // Pause: stars stop moving and keep their current trails; other effects keep running.
   let paused = false;
+  let frameCount = 0;
   try { paused = localStorage.getItem('orb1tal-paused') === '1'; } catch {}
   window.ORB1TAL_isPaused = () => paused;
   window.ORB1TAL_setPaused = value => {
@@ -126,6 +127,8 @@
 
   function draw(now = 0) {
     const dt = frameScale(now);
+    frameCount++;
+    if (frameCount % 3 === 0) readPalette();   // follows the theme as it animates
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, w, h);   // background gradient is drawn by #bgFade
 
@@ -146,7 +149,10 @@
 
       // Ease the trail length toward the target one step per frame,
       // so it grows during a press and shrinks back smoothly afterwards.
-      if (star.len < target) star.len++;
+      if (paused) {
+        // Trails retract smoothly into their stars while paused.
+        star.len = Math.max(0, star.len - Math.max(1, Math.ceil(star.len * .06)));
+      } else if (star.len < target) star.len++;
       else if (star.len > target) star.len--;
       if (star.len > star.filled) star.len = star.filled;
 

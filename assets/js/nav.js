@@ -26,15 +26,17 @@
   const settingsBtn = document.getElementById('settingsButton');
   const panel = document.getElementById('settingsPanel');
   function setPanel(open) {
-    panel.hidden = !open;
+    panel.classList.toggle('is-open', open);
+    panel.setAttribute('aria-hidden', String(!open));
     settingsBtn.setAttribute('aria-expanded', String(open));
   }
+  const isOpen = () => panel.classList.contains('is-open');
   settingsBtn.addEventListener('click', event => {
     event.stopPropagation();
-    setPanel(panel.hidden);
+    setPanel(!isOpen());
   });
   document.addEventListener('click', event => {
-    if (!panel.hidden && !panel.contains(event.target) && event.target !== settingsBtn) setPanel(false);
+    if (isOpen() && !panel.contains(event.target) && event.target !== settingsBtn) setPanel(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') setPanel(false);
