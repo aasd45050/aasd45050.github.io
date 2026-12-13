@@ -5,9 +5,6 @@
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BG = '#090d0b';                       // matches --bg
-  const GREEN = '#54d68a';
-  const WHITE = '#f2f7f3';
-  const RGB = { [GREEN]: '84,214,138', [WHITE]: '242,247,243' };
   const COUNT = 360;
   const ORBIT_PAD = 60;                       // orbits reach past the screen edges
   const TRAIL_NORMAL = 150;                    // frames of trail per star
@@ -22,6 +19,29 @@
   const EASE = .045;                          // how quickly the boost ramps up/down
   const lerp = (a, b, t) => a + (b - a) * t;
   const rand = (a, b) => Math.random() * (b - a) + a;
+
+  // Colours follow the chosen theme (read from CSS variables).
+  let palette = { accent: { hex: '#54d68a', rgb: '84,214,138' }, star: { hex: '#f2f7f3', rgb: '242,247,243' } };
+  function toPalette(hex) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h, 16);
+    return { hex: '#' + h, rgb: `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}` };
+  }
+  function readPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim() || '#54d68a';
+    const star = cs.getPropertyValue('--star').trim() || '#f2f7f3';
+    palette = { accent: toPalette(accent), star: toPalette(star) };
+  }
+
+  // Pause: stars stop moving and keep their current trails; other effects keep running.
+  let paused = false;
+  try { paused = localStorage.getItem('orb1tal-paused') === '1'; } catch {}
+  window.ORB1TAL_isPaused = () => paused;
+  window.ORB1TAL_setPaused = value => {
+    paused = !!value;
+    try { localStorage.setItem('orb1tal-paused', paused ? '1' : '0'); } catch {}
+  };
 
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
@@ -38,7 +58,7 @@
         r: rand(.55, 1.8),
         a: rand(.55, 1),
         phase: rand(0, Math.PI * 2),
-        color: Math.random() < .2 ? GREEN : WHITE,
+        color: Math.random() < .2 ? 'accent' : 'star',
         // Ring buffer of recent positions: no allocations per frame.
         tx: new Float32Array(TRAIL_MAX),
         ty: new Float32Array(TRAIL_MAX),
@@ -81,7 +101,7 @@
     const oldest = (star.head - (len - 1) + TRAIL_MAX) % TRAIL_MAX;
     const tailX = star.tx[oldest], tailY = star.ty[oldest];
     const headX = star.tx[star.head], headY = star.ty[star.head];
-    const rgb = RGB[star.color];
+    const rgb = palette[star.color].rgb;
     const g = ctx.createLinearGradient(tailX, tailY, headX, headY);
     g.addColorStop(0, `rgba(${rgb},0)`);
     g.addColorStop(1, `rgba(${rgb},${alpha})`);
@@ -113,7 +133,7 @@
     // Ease the boost toward on/off so the speed-up and slow-down are gradual.
     level += ((boost ? 1 : 0) - level) * (1 - Math.pow(1 - EASE, dt));
     if (reduced) level = 0;
-    const spin = reduced ? 0 : lerp(SPIN_NORMAL, SPIN_BOOST, level) * dt;
+    const spin = (reduced || paused) ? 0 : lerp(SPIN_NORMAL, SPIN_BOOST, level) * dt;
     const target = Math.round(lerp(TRAIL_NORMAL, TRAIL_BOOST, level));
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -122,7 +142,7 @@
       star.theta += spin;
       const x = cx + star.radius * Math.cos(star.theta);
       const y = cy + star.radius * Math.sin(star.theta);
-      pushPoint(star, x, y);
+      if (!paused) pushPoint(star, x, y);
 
       // Ease the trail length toward the target one step per frame,
       // so it grows during a press and shrinks back smoothly afterwards.
@@ -135,7 +155,7 @@
       drawTrail(star, star.len, lerp(.45, .8, level) * twinkle);
 
       // Soft halo behind a small bright head, as in the reference look.
-      ctx.fillStyle = star.color;
+      ctx.fillStyle = palette[star.color].hex;
       ctx.globalAlpha = star.a * twinkle * lerp(.14, .42, level);
       ctx.beginPath();
       ctx.arc(x, y, star.r * lerp(3.2, 6, level), 0, Math.PI * 2);
@@ -151,6 +171,8 @@
     if (!reduced) requestAnimationFrame(draw);
   }
 
+  window.addEventListener('orb1tal-theme', readPalette);
+  readPalette();
   addEventListener('resize', resize, { passive: true });
   resize();
   draw();

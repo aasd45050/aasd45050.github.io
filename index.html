@@ -4,35 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d0b">
-  <meta name="description" content="ORB1TAL — your launchpad for quick-play browser games.">
-  <title>ORB1TAL — Made in someone's basement</title>
+  <meta name="description" content="Made for that one cover lesson in school">
+  <title>ORB1TAL</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ORB1TAL">
+  <meta property="og:title" content="ORB1TAL">
+  <meta property="og:description" content="Made for that one cover lesson in school">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ORB1TAL">
+  <meta name="twitter:description" content="Made for that one cover lesson in school">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/theme.js"></script>
   <script src="assets/js/config.js"></script>
   <script defer src="assets/js/games.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/effects.js"></script>
-  <script defer src="assets/js/easteregg.js"></script>
+  <script defer src="assets/js/nav.js"></script>
 </head>
 <body>
   <div id="bgFade" aria-hidden="true"></div>
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div id="cursorGlow" aria-hidden="true"></div>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-nav-pill">
+      <a class="site-brand" href="index.html"><img src="assets/favicon.svg" alt=""><span>ORB1TAL</span></a>
+      <div class="site-nav-items">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a class="nav-item is-active" href="index.html">home</a>
+        <a class="nav-item" href="admin.html">admin</a>
+        <button class="nav-item" type="button" id="settingsButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel">settings</button>
+      </div>
+      <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings" hidden>
+        <h3>Themes</h3>
+        <div class="theme-options" id="themeOptions"></div>
+        <h3>Motion</h3>
+        <button type="button" class="settings-action" id="pauseAnimations">Pause Animations</button>
+      </div>
+    </div>
+  </nav>
+
   <main id="homeView" class="simple-home">
     <header class="simple-heading">
-      <h1>ORB<span id="adminEasterEgg" title=" " aria-label="ORB1TAL">1</span>TAL</h1>
       <p>Unblocked games</p>
     </header>
     <section class="simple-library" aria-label="Games">
       <div class="game-grid" id="gameGrid"></div>
       <div class="empty-state" id="emptyState" hidden><h3>No games found</h3></div>
     </section>
+    <div class="back-top-wrap"><button class="back-to-top" type="button" id="backToTop">↑ Back to top</button></div>
   </main>
-<p class="site-credit"><a href="#top">Go back up</a></p>
 
   <section id="playerView" class="player-view" hidden>
     <button class="back-button" id="backButton" aria-label="Back to ORB1TAL"><span>←</span> Back</button>
