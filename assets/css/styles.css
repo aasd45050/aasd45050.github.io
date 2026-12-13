@@ -221,3 +221,8 @@ body.playing .site-nav{display:none}
 .admin-wrap .admin-panel{padding:20px;border-radius:16px;border:1px solid var(--line)}
 .admin-wrap .admin-list{display:grid;gap:8px;margin-bottom:12px}
 #dashboard[hidden],#loginPanel[hidden]{display:none}
+
+/* Admin: show/hide toggle */
+.admin-toggle{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:13px;white-space:nowrap}
+.admin-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.admin-game-row.is-hidden{opacity:.55}

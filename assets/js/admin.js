@@ -11,7 +11,7 @@
     {value:'very-unstable',label:'🟠 Blocked'},
     {value:'down',label:'🔴 Down'}
   ];
-  let state = { statuses: {}, order: [] };
+  let state = { statuses: {}, order: [], hidden: [] };
 
   function setNote(text) { $('#saveNote').textContent = text; }
   function statusLabel(value) {
@@ -30,7 +30,7 @@
     const res = await fetch((window.ORB1TAL_API || '') + '/state', { cache: 'no-store' });
     if (!res.ok) throw new Error('load failed');
     const data = await res.json();
-    state = { statuses: data.statuses || {}, order: data.order || [] };
+    state = { statuses: data.statuses || {}, order: data.order || [], hidden: data.hidden || [] };
   }
   // Saves the whole state to the server. Returns true if it was stored.
   async function saveState() {
@@ -62,10 +62,12 @@
   function renderRows() {
     list.innerHTML = currentGames().map(game => {
       const current = state.statuses[game.id]?.status || game.status;
-      return `<div class="admin-game-row" data-id="${game.id}">
+      const isHidden = state.hidden.includes(game.id);
+      return `<div class="admin-game-row${isHidden ? ' is-hidden' : ''}" data-id="${game.id}">
         <button class="admin-grip" type="button" data-grip aria-label="Hold and drag to reorder ${game.title}" title="Hold and drag to reorder">⋮⋮</button>
         <span><strong>${game.title}</strong><small>Current status: ${statusLabel(current)}</small></span>
         <div class="admin-row-controls">
+          <button class="admin-toggle" type="button" data-visibility="${game.id}" aria-pressed="${isHidden}">${isHidden ? 'Show' : 'Hide'}</button>
           <select class="admin-select" data-game="${game.id}" aria-label="${game.title} status">${options.map(option => `<option value="${option.value}" ${option.value === current ? 'selected' : ''}>${option.label}</option>`).join('')}</select>
         </div>
       </div>`;
@@ -78,6 +80,16 @@
     if (!select) return;
     const option = options.find(item => item.value === select.value);
     state.statuses[select.dataset.game] = { status: select.value, statusLabel: option?.label.replace(/^[^ ]+ /, '') || select.value };
+    await saveState();
+    renderRows();
+  });
+
+  // Show or hide a game on the homepage
+  list.addEventListener('click', async event => {
+    const button = event.target.closest('[data-visibility]');
+    if (!button) return;
+    const id = button.dataset.visibility;
+    state.hidden = state.hidden.includes(id) ? state.hidden.filter(x => x !== id) : [...state.hidden, id];
     await saveState();
     renderRows();
   });

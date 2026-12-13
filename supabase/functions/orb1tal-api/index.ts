@@ -59,7 +59,10 @@ function clean(body: any) {
   const order: string[] = Array.isArray(body?.order)
     ? body.order.filter((id: unknown) => typeof id === 'string' && id.length <= 60).slice(0, 100)
     : [];
-  return { statuses, order };
+  const hidden: string[] = Array.isArray(body?.hidden)
+    ? body.hidden.filter((id: unknown) => typeof id === 'string' && id.length <= 60).slice(0, 100)
+    : [];
+  return { statuses, order, hidden };
 }
 
 async function getState() {
@@ -68,7 +71,8 @@ async function getState() {
   const map = Object.fromEntries((data ?? []).map((row: any) => [row.key, row.value]));
   return json({
     statuses: parseJSON(map.statuses, {}),
-    order: parseJSON(map.order, [])
+    order: parseJSON(map.order, []),
+    hidden: parseJSON(map.hidden, [])
   });
 }
 
@@ -83,7 +87,8 @@ async function putState(req: Request) {
   const data = clean(body);
   const { error } = await supabase.from('kv').upsert([
     { key: 'statuses', value: JSON.stringify(data.statuses) },
-    { key: 'order', value: JSON.stringify(data.order) }
+    { key: 'order', value: JSON.stringify(data.order) },
+    { key: 'hidden', value: JSON.stringify(data.hidden) }
   ]);
   if (error) return json({ error: 'Database error' }, 500);
   return json({ ok: true });

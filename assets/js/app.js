@@ -6,7 +6,7 @@
   const STATE_URL = (window.ORB1TAL_API || '') + '/state';
   const REFRESH_MS = 30000;
   // Shared state from the server: { statuses: {id: {status, statusLabel}}, order: [id, ...] }
-  let state = { statuses: {}, order: [] };
+  let state = { statuses: {}, order: [], hidden: [] };
   let lastJSON = JSON.stringify(state);
 
   function getStatus(g){
@@ -19,7 +19,8 @@
     return games
       .map((g,i)=>({g,i}))
       .sort((a,b)=>(rank(a.g.id)-rank(b.g.id))||(a.i-b.i))
-      .map(x=>x.g);
+      .map(x=>x.g)
+      .filter(g=>!state.hidden.includes(g.id));
   }
   // Label comes from the status name, so older saved labels can't go out of date.
   const STATUS_TEXT = {up:'Up', unstable:'Under Development', 'very-unstable':'Blocked', down:'Down'};
@@ -43,8 +44,12 @@
     return `<article class="game-card theme-${g.accent}"><button class="card-launch" data-play="${g.id}" aria-label="Play ${escapeHTML(g.title)}">${info}</button></article>`;
   }
   function render(){
-    $('#gameGrid').innerHTML=orderedGames().map(card).join('') + '<article class="coming-soon-card" aria-label="More games coming soon"><div class="coming-soon-mark">＋</div><div class="coming-soon-label">Coming soon</div></article>';
-    $('#emptyState').hidden=games.length>0;
+    const visible = orderedGames();
+    // Coming-soon box fills the rest of the 3-column grid: 2 games -> 1 wide, 1 game -> 2 wide, a full row -> a whole new row.
+    const remainder = visible.length % 3;
+    const span = remainder === 0 ? 3 : 3 - remainder;
+    $('#gameGrid').innerHTML=visible.map(card).join('') + `<article class="coming-soon-card" style="grid-column: span ${span}" aria-label="More games coming soon"><div class="coming-soon-mark">＋</div><div class="coming-soon-label">Coming soon</div></article>`;
+    $('#emptyState').hidden=visible.length>0;
     $('#gameGrid').querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>launch(b.dataset.play)));
   }
   // Fetch the shared state; only re-render when something actually changed.
@@ -53,7 +58,7 @@
       const res = await fetch(STATE_URL, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
-      const next = { statuses: data.statuses || {}, order: data.order || [] };
+      const next = { statuses: data.statuses || {}, order: data.order || [], hidden: data.hidden || [] };
       const nextJSON = JSON.stringify(next);
       if (nextJSON !== lastJSON) {
         lastJSON = nextJSON;
