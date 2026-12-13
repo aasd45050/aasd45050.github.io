@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="Made for that one cover lesson in school">
   <title>Admin — ORB1TAL</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ORB1TAL">
+  <meta property="og:title" content="ORB1TAL">
+  <meta property="og:description" content="Made for that one cover lesson in school">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ORB1TAL">
+  <meta name="twitter:description" content="Made for that one cover lesson in school">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +21,7 @@
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/config.js"></script>
   <script defer src="assets/js/games.js"></script>
+  <script defer src="assets/js/app.js"></script>
   <script defer src="assets/js/admin.js"></script>
   <script defer src="assets/js/effects.js"></script>
   <script defer src="assets/js/nav.js"></script>
@@ -40,26 +49,40 @@
     </div>
   </nav>
 
-  <main class="admin-page">
-    <header class="admin-header">
-      <h1>ORB1TAL Admin</h1>
-      <a href="index.html">← Back to games</a>
+  <main id="homeView" class="simple-home">
+    <header class="simple-heading">
+      <p>Unblocked games</p>
     </header>
-    <section class="admin-panel" id="loginPanel">
-      <h2>Admin login</h2>
-      <p>Enter the admin password to manage game availability.</p>
-      <form class="admin-form" id="loginForm">
-        <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password" required>
-        <button class="admin-action" type="submit">Log in</button>
-      </form>
-      <p class="admin-error" id="loginError" role="alert"></p>
+    <section class="admin-wrap" aria-label="Admin settings">
+      <section class="admin-panel" id="loginPanel">
+        <h2>Admin settings</h2>
+        <p>Log in to change game statuses and order.</p>
+        <form class="admin-form" id="loginForm">
+          <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password" required>
+          <button class="admin-action" type="submit">Log in</button>
+        </form>
+        <p class="admin-error" id="loginError" role="alert"></p>
+      </section>
+      <section class="admin-panel" id="dashboard" hidden>
+        <h2>Admin settings</h2>
+        <p>Change a game's status or drag the grip to reorder. Changes are saved on the server and visitors see them within about 30 seconds.</p>
+        <div class="admin-list" id="adminGameList"></div>
+        <p class="admin-save-note" id="saveNote" aria-live="polite"></p>
+        <button class="admin-action" id="logoutButton" type="button">Log out</button>
+      </section>
     </section>
-    <section id="dashboard" hidden>
-      <p>Change a game's status or drag the grip to reorder. Changes are saved on the server and visitors see them within about 30 seconds.</p>
-      <div class="admin-list" id="adminGameList"></div>
-      <p class="admin-save-note" id="saveNote" aria-live="polite"></p>
-      <button class="admin-action" id="logoutButton" type="button">Log out</button>
+    <section class="simple-library" aria-label="Games">
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><h3>No games found</h3></div>
     </section>
+    <div class="back-top-wrap"><button class="back-to-top" type="button" id="backToTop">↑ Back to top</button></div>
   </main>
+
+  <section id="playerView" class="player-view" hidden>
+    <button class="back-button" id="backButton" aria-label="Back to ORB1TAL"><span>←</span> Back</button>
+    <div class="game-stage"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; pointer-lock; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
+  </section>
+
+  <script src="assets/js/boot.js"></script>
 </body>
 </html>

@@ -210,3 +210,14 @@ body.playing .site-nav{display:none}
 .settings-panel{opacity:0;transform:translateY(-8px) scale(.85);transform-origin:top right;pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.9,.25,1.15),visibility 0s linear .32s}
 .settings-panel.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;visibility:visible;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.9,.25,1.15),visibility 0s}
 @media (prefers-reduced-motion: reduce){.settings-panel,.settings-panel.is-open{transition:none}}
+
+/* Admin settings block, shown on the admin page above the games */
+.admin-wrap{max-width:760px;margin:0 auto 40px;display:grid;gap:14px}
+.admin-wrap .admin-panel h2{margin:0 0 6px;font-size:18px}
+.admin-wrap .admin-panel p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.admin-wrap .admin-form{display:flex;gap:10px}
+.admin-wrap .admin-form input{flex:1;min-width:0;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(9,13,11,.6);color:var(--text);font-size:15px;outline:none}
+.admin-wrap .admin-form input:focus{border-color:var(--accent)}
+.admin-wrap .admin-panel{padding:20px;border-radius:16px;border:1px solid var(--line)}
+.admin-wrap .admin-list{display:grid;gap:8px;margin-bottom:12px}
+#dashboard[hidden],#loginPanel[hidden]{display:none}

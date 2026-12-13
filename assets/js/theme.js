@@ -4,7 +4,8 @@
     ocean:   { name: 'Ocean',   accent: '#5ac8fa', star: '#eaf6ff', g: ['#103f63', '#0b2d49', '#071d31', '#040e18'] },
     sunset:  { name: 'Sunset',  accent: '#ff9f5a', star: '#fff3e6', g: ['#5a2b2b', '#3a1c24', '#1d0f16', '#0c0709'] },
     violet:  { name: 'Violet',  accent: '#b58cff', star: '#f3edff', g: ['#3b2a6b', '#271b49', '#150f2c', '#08061a'] },
-    mono:    { name: 'Mono',    accent: '#e6e6e6', star: '#ffffff', g: ['#2c2c2c', '#1c1c1c', '#111111', '#070707'] }
+    mono:    { name: 'Mono',    accent: '#e6e6e6', star: '#ffffff', g: ['#2c2c2c', '#1c1c1c', '#111111', '#070707'] },
+    crimson: { name: 'Crimson', accent: '#e5484d', star: '#ffe9ec', g: ['#8e1424', '#5e0d19', '#2a070d', '#080203'] }
   };
   const KEY = 'orb1tal-theme';
   function apply(key) {
