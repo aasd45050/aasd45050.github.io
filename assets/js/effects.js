@@ -7,6 +7,7 @@
   const FLASH_MS = 1500;                     // how long one plus-shaped glow lasts
   const GAP_MIN = 900, GAP_MAX = 2400;       // pause between glows
   const MAX_DPR = 1.5;
+  const PLUS_GLOW = false;                   // the random plus-shaped glow is switched off
 
   let w = 0, h = 0, dpr = 1, stars = [], frameCount = 0;
   let flash = null, nextFlash = 0;
@@ -111,7 +112,7 @@
     if (frameCount % 3 === 0) readPalette();
     ctx.clearRect(0, 0, w, h);
 
-    if (!reduced) {
+    if (PLUS_GLOW && !reduced) {
       if (!flash && now >= nextFlash) {
         startFlash(now);
         nextFlash = now + FLASH_MS + rand(GAP_MIN, GAP_MAX);
@@ -119,13 +120,13 @@
       if (flash && now - flash.start > FLASH_MS) flash = null;
     }
 
-    if (flash && !reduced) {
+    if (PLUS_GLOW && flash && !reduced) {
       const p = (now - flash.start) / FLASH_MS;
       if (p >= 0 && p <= 1) drawPlus(Math.sin(Math.PI * p));
     }
 
     for (const star of stars) {
-      const lit = reduced ? 0 : litAmount(star, now);
+      const lit = (PLUS_GLOW && !reduced) ? litAmount(star, now) : 0;
       const colour = palette[star.color];
       if (lit > 0) {
         // Soft glow around a lit star.
