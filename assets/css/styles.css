@@ -242,11 +242,14 @@ body.playing .site-nav{display:none}
 .admin-game-row.is-pinned{border-color:var(--accent)}
 @media(max-width:560px){.simple-library .game-card.is-pinned .card-info{display:block;padding:16px}.simple-library .game-card.is-pinned .card-info h3{font-size:20px}}
 
-/* Pinned cards: light follows the cursor (no tilt) */
-.simple-library .game-card.is-pinned{position:relative;transition:border-color .2s,background .2s,box-shadow .3s}
-.simple-library .game-card.is-pinned:hover{transform:none}
-.simple-library .game-card.is-pinned::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%)}
-.simple-library .game-card.is-pinned:hover::before{opacity:1}
-.simple-library .game-card.is-pinned:hover{box-shadow:0 0 0 1px var(--accent),0 12px 40px -16px var(--accent)}
-.simple-library .game-card.is-pinned .card-launch{position:relative;z-index:1}
+/* All game cards: light follows the cursor, and the card grows on hover */
+.simple-library .game-card{position:relative;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),border-color .2s,background .2s,box-shadow .3s}
+.simple-library .game-card:hover{transform:scale(1.04);z-index:2}
+.simple-library .game-card.is-pinned:hover{transform:scale(1.015)}
+.simple-library .game-card:active{transform:scale(.99)}
+.simple-library .game-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%)}
+.simple-library .game-card:hover::before{opacity:1}
+.simple-library .game-card:hover{box-shadow:0 0 0 1px var(--accent),0 14px 40px -16px var(--accent)}
+.simple-library .game-card .card-launch{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.simple-library .game-card:hover,.simple-library .game-card.is-pinned:hover{transform:none}}

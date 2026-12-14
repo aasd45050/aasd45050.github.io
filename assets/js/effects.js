@@ -152,29 +152,16 @@
   resize();
   draw();
 
-  // Tilt game cards toward the cursor (mouse/trackpad only).
+  // Light follows the cursor on every game card (no tilt).
   if (matchMedia('(pointer:fine)').matches) {
     const grid = document.getElementById('gameGrid');
-    const MAX_TILT = 9;                       // degrees
     if (grid) {
       grid.addEventListener('pointermove', e => {
         const card = e.target.closest('.game-card');
         if (!card) return;
         const r = card.getBoundingClientRect();
-        if (card.classList.contains('is-pinned')) {
-          // Pinned cards don't tilt; a light follows the cursor instead.
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-          return;
-        }
-        const px = (e.clientX - r.left) / r.width - .5;    // -0.5 .. 0.5
-        const py = (e.clientY - r.top) / r.height - .5;
-        card.style.transform =
-          `perspective(900px) rotateX(${(-py * MAX_TILT).toFixed(2)}deg) rotateY(${(px * MAX_TILT).toFixed(2)}deg) translateY(-4px)`;
-      }, { passive: true });
-      grid.addEventListener('pointerout', e => {
-        const card = e.target.closest('.game-card');
-        if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
     }
   }
