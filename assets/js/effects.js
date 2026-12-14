@@ -161,6 +161,12 @@
         const card = e.target.closest('.game-card');
         if (!card) return;
         const r = card.getBoundingClientRect();
+        if (card.classList.contains('is-pinned')) {
+          // Pinned cards don't tilt; a light follows the cursor instead.
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          return;
+        }
         const px = (e.clientX - r.left) / r.width - .5;    // -0.5 .. 0.5
         const py = (e.clientY - r.top) / r.height - .5;
         card.style.transform =

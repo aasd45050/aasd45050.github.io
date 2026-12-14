@@ -241,3 +241,12 @@ body.playing .site-nav{display:none}
 .pin-badge{position:absolute;top:14px;right:16px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
 .admin-game-row.is-pinned{border-color:var(--accent)}
 @media(max-width:560px){.simple-library .game-card.is-pinned .card-info{display:block;padding:16px}.simple-library .game-card.is-pinned .card-info h3{font-size:20px}}
+
+/* Pinned cards: light follows the cursor (no tilt) */
+.simple-library .game-card.is-pinned{position:relative;transition:border-color .2s,background .2s,box-shadow .3s}
+.simple-library .game-card.is-pinned:hover{transform:none}
+.simple-library .game-card.is-pinned::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%)}
+.simple-library .game-card.is-pinned:hover::before{opacity:1}
+.simple-library .game-card.is-pinned:hover{box-shadow:0 0 0 1px var(--accent),0 12px 40px -16px var(--accent)}
+.simple-library .game-card.is-pinned .card-launch{position:relative;z-index:1}
