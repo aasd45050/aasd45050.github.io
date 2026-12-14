@@ -63,10 +63,12 @@
     list.innerHTML = currentGames().map(game => {
       const current = state.statuses[game.id]?.status || game.status;
       const isHidden = state.hidden.includes(game.id);
-      return `<div class="admin-game-row${isHidden ? ' is-hidden' : ''}" data-id="${game.id}">
+      const isPinned = state.hidden.includes('pin:' + game.id);
+      return `<div class="admin-game-row${isHidden ? ' is-hidden' : ''}${isPinned ? ' is-pinned' : ''}" data-id="${game.id}">
         <button class="admin-grip" type="button" data-grip aria-label="Hold and drag to reorder ${game.title}" title="Hold and drag to reorder">⋮⋮</button>
-        <span><strong>${game.title}</strong><small>Current status: ${statusLabel(current)}</small></span>
+        <span><strong>${isPinned ? '📌 ' : ''}${game.title}</strong><small>Current status: ${statusLabel(current)}</small></span>
         <div class="admin-row-controls">
+          <button class="admin-toggle" type="button" data-pin="${game.id}" aria-pressed="${isPinned}">${isPinned ? 'Unpin' : 'Pin'}</button>
           <button class="admin-toggle" type="button" data-visibility="${game.id}" aria-pressed="${isHidden}">${isHidden ? 'Show' : 'Hide'}</button>
           <select class="admin-select" data-game="${game.id}" aria-label="${game.title} status">${options.map(option => `<option value="${option.value}" ${option.value === current ? 'selected' : ''}>${option.label}</option>`).join('')}</select>
         </div>
@@ -90,6 +92,17 @@
     if (!button) return;
     const id = button.dataset.visibility;
     state.hidden = state.hidden.includes(id) ? state.hidden.filter(x => x !== id) : [...state.hidden, id];
+    await saveState();
+    renderRows();
+  });
+
+  // Pin or unpin a game: pinned games sit at the very top, 3 boxes wide.
+  // Stored in the "hidden" list as "pin:<id>" so the existing server accepts it unchanged.
+  list.addEventListener('click', async event => {
+    const button = event.target.closest('[data-pin]');
+    if (!button) return;
+    const key = 'pin:' + button.dataset.pin;
+    state.hidden = state.hidden.includes(key) ? state.hidden.filter(x => x !== key) : [...state.hidden, key];
     await saveState();
     renderRows();
   });
