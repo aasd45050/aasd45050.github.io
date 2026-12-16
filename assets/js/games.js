@@ -11,8 +11,7 @@ window.ORBITAL_GAMES = [
   {id:'deadbolt',title:'Deadbolt',category:'Action',description:'Play Deadbolt right here inside ORB1TAL.',tag:'BROWSER GAME',accent:'coral',symbol:'◆',status:'up',statusLabel:'Up',url:'https://deadbolt.attempt2025.workers.dev/',embed:true},
   {id:'connect-four',title:'Connect Four',category:'Puzzle',description:'Drop your discs and beat the minimax AI to four in a row.',tag:'VS AI',accent:'blue',symbol:'◍',status:'up',statusLabel:'Up'},
   {id:'freedoom',title:'Freedoom',category:'Action',description:'A free, open Doom-style shooter with two full campaigns.',tag:'RETRO FPS',accent:'coral',symbol:'✚',status:'up',statusLabel:'Up'},
-  {id:'cube-engine',title:'Cube Engine',category:'Sandbox',description:'Build and explore a voxel world made of cubes.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▣',status:'up',statusLabel:'Up'},
   {id:'blk-game',title:'BLK',category:'Sandbox',description:'Place and break blocks in a 3D voxel world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▦',status:'up',statusLabel:'Up'},
   {id:'trigger-rally',title:'Trigger Rally',category:'Racing',description:'Fast arcade rally racing across 3D dirt tracks.',tag:'3D RACING',accent:'gold',symbol:'⌖',status:'up',statusLabel:'Up',url:'games/trigger-rally/',embed:true},
-  {id:'hexgl',title:'HexGL',category:'Racing',description:'Futuristic anti-gravity racing at breakneck speed.',tag:'3D RACING',accent:'cyan',symbol:'⬡',status:'up',statusLabel:'Up'}
+  {id:'minecraft',title:'Minecraft',category:'Sandbox',description:'Build, mine and explore an endless block world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▣',status:'up',statusLabel:'Up'}
 ];
