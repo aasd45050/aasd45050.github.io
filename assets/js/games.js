@@ -10,7 +10,7 @@ window.ORBITAL_GAMES = [
   {id:'openkrillion',title:'QUIRK',category:'Trivia',description:'A daily trivia game: seven prompts, and the rare answers sink.',tag:'DAILY TRIVIA',accent:'gold',symbol:'◎',status:'up',statusLabel:'Up',url:'https://quir.k.vu/',embed:true},
   {id:'deadbolt',title:'Deadbolt',category:'Action',description:'Play Deadbolt right here inside ORB1TAL.',tag:'BROWSER GAME',accent:'coral',symbol:'◆',status:'up',statusLabel:'Up',url:'https://deadbolt.attempt2025.workers.dev/',embed:true},
   {id:'connect-four',title:'Connect Four',category:'Puzzle',description:'Drop your discs and beat the minimax AI to four in a row.',tag:'VS AI',accent:'blue',symbol:'◍',status:'up',statusLabel:'Up'},
-  {id:'freedoom',title:'Freedoom',category:'Action',description:'A free, open Doom-style shooter with two full campaigns.',tag:'RETRO FPS',accent:'coral',symbol:'✚',status:'up',statusLabel:'Up'},
+  {id:'doom',title:'DOOM',category:'Action',description:'The classic Doom shooter, running in your browser via WebAssembly.',tag:'RETRO FPS',accent:'coral',symbol:'✚',status:'up',statusLabel:'Up'},
   {id:'blk-game',title:'BLK',category:'Sandbox',description:'Place and break blocks in a 3D voxel world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▦',status:'up',statusLabel:'Up'},
   {id:'trigger-rally',title:'Trigger Rally',category:'Racing',description:'Fast arcade rally racing across 3D dirt tracks.',tag:'3D RACING',accent:'gold',symbol:'⌖',status:'up',statusLabel:'Up',url:'games/trigger-rally/',embed:true},
   {id:'minecraft',title:'Minecraft',category:'Sandbox',description:'Build, mine and explore an endless block world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▣',status:'up',statusLabel:'Up'}
