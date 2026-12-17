@@ -9,6 +9,6 @@ window.ORBITAL_GAMES = [
   {id:'deadbolt',title:'Deadbolt',category:'Action',description:'Play Deadbolt right here inside ORB1TAL.',tag:'BROWSER GAME',accent:'coral',symbol:'◆',status:'up',statusLabel:'Up',url:'https://deadbolt.attempt2025.workers.dev/',embed:true},
   {id:'connect-four',title:'Connect Four',category:'Puzzle',description:'Drop your discs and beat the minimax AI to four in a row.',tag:'VS AI',accent:'blue',symbol:'◍',status:'up',statusLabel:'Up'},
   {id:'doom',title:'DOOM',category:'Action',description:'The classic Doom shooter, running in your browser via WebAssembly.',tag:'RETRO FPS',accent:'coral',symbol:'✚',status:'up',statusLabel:'Up'},
-  {id:'minecraft',title:'Minecraft',category:'Sandbox',description:'Build, mine and explore an endless block world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▣',status:'up',statusLabel:'Up'}
+  {id:'minecraft',title:'Minecraft',category:'Sandbox',description:'Build, mine and explore an endless block world.',tag:'VOXEL SANDBOX',accent:'green',symbol:'▣',status:'up',statusLabel:'Up'},
   {id:'racez',title:'RACEZ',category:'Racing',description:'Race friends in real-time through 3D tracks. Create a party and share the code.',tag:'MULTIPLAYER RACING',accent:'gold',symbol:'⌖',status:'up',statusLabel:'Up',url:'games/racez/',embed:true},
 ];
